@@ -1,0 +1,12 @@
+source_type: board
+source_id: BOARD-2026-0142
+title: P-101A 누유 및 씰 플러싱 점검 요청
+author: operations_shift_b
+created_at: 2026-03-12
+attachment_names: P101A_photo1.jpg,P101A_shift_log.pdf
+
+본문:
+CDU Charge Pump P-101A에서 외부누설이 관찰되었습니다.
+현장에서는 mech seal 주변에서 hydrocarbon smell이 있었고 seal flushing 유량이 평소보다 낮았습니다.
+작업오더 WO-90001로 사후정비 요청했고, RCA 문서에는 flush plan restriction 가능성이 언급되어 있습니다.
+RTDB trend에서는 DE temp high 알람은 없었으나 vibration이 약간 상승했습니다.

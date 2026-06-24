@@ -1,0 +1,376 @@
+{
+  "_comment": "원천 데이터에서 ontology graph로 변환하는 매핑 규칙입니다. 각 source 섹션은 추출 레코드를 RDF export와 Neo4j 적재에 사용하는 canonical entity/relationship으로 변환합니다.",
+  "sources": {
+    "pid": {
+      "_comment": "P&ID 레코드는 engineering tag, process system, drawing reference, line number, tag 간 단순 연결 관계를 설명합니다.",
+      "entities": [
+        {
+          "_comment": "P&ID tag마다 Tag 노드를 생성하여 도면 메타데이터를 EAM asset 및 RTDB point와 연결할 수 있게 합니다.",
+          "id_template": "tag:{tag}",
+          "labels": ["Tag"],
+          "property_map": {
+            "_comment": "왼쪽은 ontology property 이름이고, 오른쪽은 source payload의 field 이름입니다.",
+            "name": "tag",
+            "service": "service",
+            "line_number": "line_number",
+            "pid_drawing": "drawing",
+            "source_system": "source_id"
+          }
+        },
+        {
+          "_comment": "P&ID의 functional/process system boundary에서 System 노드를 생성합니다.",
+          "id_template": "system:{system}",
+          "labels": ["System"],
+          "property_map": {
+            "name": "system",
+            "area": "area"
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "_comment": "Process system과 그 system에 속한 모든 tag를 연결합니다.",
+          "start_template": "system:{system}",
+          "type": "HAS_TAG",
+          "end_template": "tag:{tag}",
+          "when_field_present": "system"
+        },
+        {
+          "_comment": "단순화된 P&ID 연결 관계를 표현합니다. 영향도 추적과 process context 검색에 유용합니다.",
+          "start_template": "tag:{tag}",
+          "type": "CONNECTED_TO",
+          "end_template": "tag:{connected_to}",
+          "when_field_present": "connected_to"
+        }
+      ]
+    },
+    "eam": {
+      "_comment": "EAM 레코드는 maintainable asset, equipment class, criticality, maintenance strategy, 대표 work order context를 설명합니다.",
+      "entities": [
+        {
+          "_comment": "Reliability/Maintenance workflow의 중심이 되는 maintainable Asset 노드를 생성합니다.",
+          "id_template": "asset:{asset_id}",
+          "labels": ["Asset"],
+          "property_map": {
+            "name": "asset_name",
+            "asset_id": "asset_id",
+            "equipment_class": "equipment_class",
+            "criticality": "criticality",
+            "maintenance_strategy": "maintenance_strategy",
+            "source_system": "source_id"
+          }
+        },
+        {
+          "_comment": "EAM이 참조하는 engineering Tag 노드를 생성하거나 병합하여 P&ID 및 RTDB 레코드와 join할 수 있게 합니다.",
+          "id_template": "tag:{tag}",
+          "labels": ["Tag"],
+          "property_map": {
+            "name": "tag"
+          }
+        },
+        {
+          "_comment": "Fleet 분석을 위해 ISO 14224 스타일 taxonomy와 정렬되는 EquipmentClass 노드를 생성합니다.",
+          "id_template": "equipment_class:{equipment_class}",
+          "labels": ["EquipmentClass"],
+          "property_map": {
+            "name": "equipment_class",
+            "iso14224_taxonomy": "iso14224_taxonomy"
+          }
+        },
+        {
+          "_comment": "샘플의 latest/representative work order 필드에서 WorkOrder 노드를 생성합니다.",
+          "id_template": "work_order:{last_work_order}",
+          "labels": ["WorkOrder"],
+          "property_map": {
+            "work_order_id": "last_work_order",
+            "work_order_type": "last_work_order_type"
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "_comment": "Maintainable asset을 해당 engineering tag에 연결합니다.",
+          "start_template": "asset:{asset_id}",
+          "type": "HAS_TAG",
+          "end_template": "tag:{tag}",
+          "when_field_present": "tag"
+        },
+        {
+          "_comment": "ISO 14224 reliability grouping을 위해 asset을 equipment class에 연결합니다.",
+          "start_template": "asset:{asset_id}",
+          "type": "HAS_EQUIPMENT_CLASS",
+          "end_template": "equipment_class:{equipment_class}",
+          "when_field_present": "equipment_class"
+        },
+        {
+          "_comment": "Agent가 maintenance history를 조회할 수 있도록 work order context를 asset에 연결합니다.",
+          "start_template": "work_order:{last_work_order}",
+          "type": "HAS_ASSET",
+          "end_template": "asset:{asset_id}",
+          "when_field_present": "last_work_order"
+        }
+      ]
+    },
+    "rtdb": {
+      "_comment": "RTDB 레코드는 historian point와 engineering tag의 관계를 설명합니다.",
+      "entities": [
+        {
+          "_comment": "Historian point 또는 calculated signal마다 MeasurementPoint 노드를 생성합니다.",
+          "id_template": "measurement_point:{point_id}",
+          "labels": ["MeasurementPoint"],
+          "property_map": {
+            "name": "point_name",
+            "point_id": "point_id",
+            "unit": "unit",
+            "signal_type": "signal_type",
+            "source_system": "source_id"
+          }
+        },
+        {
+          "_comment": "측정 대상 engineering Tag 노드를 생성하거나 병합하여 asset/tag context에서 process signal을 찾을 수 있게 합니다.",
+          "id_template": "tag:{tag}",
+          "labels": ["Tag"],
+          "property_map": {
+            "name": "tag"
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "_comment": "Engineering tag를 해당 tag를 측정/관찰하는 RTDB signal에 연결합니다.",
+          "start_template": "tag:{tag}",
+          "type": "MEASURED_BY",
+          "end_template": "measurement_point:{point_id}",
+          "when_field_present": "tag"
+        }
+      ]
+    },
+    "failure_history": {
+      "_comment": "장애/고장 이력 레코드는 실제 발생한 reliability event와 failure mode를 asset/tag에 연결합니다.",
+      "entities": [
+        {
+          "_comment": "각 장애 이벤트를 ReliabilityEvent 노드로 생성합니다.",
+          "id_template": "failure_event:{event_id}",
+          "labels": ["ReliabilityEvent"],
+          "property_map": {
+            "event_id": "event_id",
+            "event_date": "event_date",
+            "symptom": "symptom",
+            "severity": "severity",
+            "downtime_hours": "downtime_hours",
+            "production_loss_krw": "production_loss_krw",
+            "root_cause": "root_cause",
+            "source_system": "source_id"
+          }
+        },
+        {
+          "_comment": "장애가 발생한 Asset 노드를 생성하거나 병합합니다.",
+          "id_template": "asset:{asset_id}",
+          "labels": ["Asset"],
+          "property_map": {
+            "asset_id": "asset_id"
+          }
+        },
+        {
+          "_comment": "장애가 관찰된 engineering Tag 노드를 생성하거나 병합합니다.",
+          "id_template": "tag:{tag}",
+          "labels": ["Tag"],
+          "property_map": {
+            "name": "tag"
+          }
+        },
+        {
+          "_comment": "장애 이벤트의 failure mode를 정규화된 FailureMode 노드로 생성합니다.",
+          "id_template": "failure_mode:{failure_mode}",
+          "labels": ["FailureMode"],
+          "property_map": {
+            "name": "failure_mode"
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "_comment": "장애 이벤트가 어떤 asset에서 발생했는지 연결합니다.",
+          "start_template": "failure_event:{event_id}",
+          "type": "HAS_ASSET",
+          "end_template": "asset:{asset_id}",
+          "when_field_present": "asset_id"
+        },
+        {
+          "_comment": "장애 이벤트가 어떤 engineering tag에서 관찰됐는지 연결합니다.",
+          "start_template": "failure_event:{event_id}",
+          "type": "HAS_TAG",
+          "end_template": "tag:{tag}",
+          "when_field_present": "tag"
+        },
+        {
+          "_comment": "Asset과 failure mode를 연결해 반복 장애 분석과 bad actor 분석에 사용합니다.",
+          "start_template": "asset:{asset_id}",
+          "type": "HAS_FAILURE_MODE",
+          "end_template": "failure_mode:{failure_mode}",
+          "when_field_present": "failure_mode"
+        },
+        {
+          "_comment": "장애 이벤트 자체도 failure mode와 연결하여 이벤트 단위 조회가 가능하게 합니다.",
+          "start_template": "failure_event:{event_id}",
+          "type": "HAS_FAILURE_MODE",
+          "end_template": "failure_mode:{failure_mode}",
+          "when_field_present": "failure_mode"
+        }
+      ]
+    },
+    "action_history": {
+      "_comment": "조치/정비 이력 레코드는 장애 이벤트, work order, asset, 수행 조치 내용을 연결합니다.",
+      "entities": [
+        {
+          "_comment": "각 조치 이력을 MaintenanceActivity 노드로 생성합니다.",
+          "id_template": "maintenance_action:{action_id}",
+          "labels": ["MaintenanceActivity"],
+          "property_map": {
+            "action_id": "action_id",
+            "action_date": "action_date",
+            "action_type": "action_type",
+            "name": "action_summary",
+            "result": "result",
+            "follow_up_required": "follow_up_required",
+            "performed_by": "performed_by",
+            "source_system": "source_id"
+          }
+        },
+        {
+          "_comment": "조치와 연결되는 WorkOrder 노드를 생성하거나 병합합니다.",
+          "id_template": "work_order:{work_order_id}",
+          "labels": ["WorkOrder"],
+          "property_map": {
+            "work_order_id": "work_order_id",
+            "work_order_type": "action_type"
+          }
+        },
+        {
+          "_comment": "조치 대상 Asset 노드를 생성하거나 병합합니다.",
+          "id_template": "asset:{asset_id}",
+          "labels": ["Asset"],
+          "property_map": {
+            "asset_id": "asset_id"
+          }
+        },
+        {
+          "_comment": "조치 대상 Tag 노드를 생성하거나 병합합니다.",
+          "id_template": "tag:{tag}",
+          "labels": ["Tag"],
+          "property_map": {
+            "name": "tag"
+          }
+        },
+        {
+          "_comment": "관련 장애 이벤트 노드를 생성하거나 병합합니다.",
+          "id_template": "failure_event:{event_id}",
+          "labels": ["ReliabilityEvent"],
+          "property_map": {
+            "event_id": "event_id"
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "_comment": "조치 이력을 대상 asset에 연결합니다.",
+          "start_template": "maintenance_action:{action_id}",
+          "type": "HAS_ASSET",
+          "end_template": "asset:{asset_id}",
+          "when_field_present": "asset_id"
+        },
+        {
+          "_comment": "조치 이력을 engineering tag에 연결합니다.",
+          "start_template": "maintenance_action:{action_id}",
+          "type": "HAS_TAG",
+          "end_template": "tag:{tag}",
+          "when_field_present": "tag"
+        },
+        {
+          "_comment": "Work order가 어떤 조치 이력을 포함하는지 연결합니다.",
+          "start_template": "work_order:{work_order_id}",
+          "type": "HAS_ACTION",
+          "end_template": "maintenance_action:{action_id}",
+          "when_field_present": "work_order_id"
+        },
+        {
+          "_comment": "Work order를 대상 asset에도 연결해 기존 EAM 조회와 호환되게 합니다.",
+          "start_template": "work_order:{work_order_id}",
+          "type": "HAS_ASSET",
+          "end_template": "asset:{asset_id}",
+          "when_field_present": "asset_id"
+        },
+        {
+          "_comment": "장애 이벤트가 어떤 조치로 완화/복구되었는지 연결합니다.",
+          "start_template": "failure_event:{event_id}",
+          "type": "MITIGATED_BY",
+          "end_template": "maintenance_action:{action_id}",
+          "when_field_present": "event_id"
+        }
+      ]
+    },
+    "document": {
+      "_comment": "문서 추출 레코드는 datasheet, manual, RCA report, inspection report에서 발견한 fact를 설명합니다.",
+      "entities": [
+        {
+          "_comment": "Provenance와 evidence traceability를 위해 Document 노드를 생성합니다.",
+          "id_template": "document:{document_id}",
+          "labels": ["Document"],
+          "property_map": {
+            "title": "title",
+            "document_type": "document_type",
+            "source_system": "source_id"
+          }
+        },
+        {
+          "_comment": "문서에서 추출한 reliability 표현으로 FailureMode 노드를 생성하며, 개념적으로 ISO 14224 failure mode와 정렬합니다.",
+          "id_template": "failure_mode:{failure_mode}",
+          "labels": ["FailureMode"],
+          "property_map": {
+            "name": "failure_mode",
+            "confidence": "confidence"
+          }
+        },
+        {
+          "_comment": "문서에 나타난 권고/관찰 정비 조치에서 MaintenanceActivity 노드를 생성합니다.",
+          "id_template": "maintenance_activity:{maintenance_activity}",
+          "labels": ["MaintenanceActivity"],
+          "property_map": {
+            "name": "maintenance_activity"
+          }
+        },
+        {
+          "_comment": "문서 fact가 언급한 Asset 노드를 생성하거나 병합합니다.",
+          "id_template": "asset:{asset_id}",
+          "labels": ["Asset"],
+          "property_map": {
+            "asset_id": "asset_id"
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "_comment": "해당 asset에 문서로 근거가 있는 failure mode가 있음을 표현합니다.",
+          "start_template": "asset:{asset_id}",
+          "type": "HAS_FAILURE_MODE",
+          "end_template": "failure_mode:{failure_mode}",
+          "when_field_present": "failure_mode"
+        },
+        {
+          "_comment": "각 failure mode를 같은 fact에서 추출한 mitigation 또는 maintenance action에 연결합니다.",
+          "start_template": "failure_mode:{failure_mode}",
+          "type": "MITIGATED_BY",
+          "end_template": "maintenance_activity:{maintenance_activity}",
+          "when_field_present": "maintenance_activity"
+        },
+        {
+          "_comment": "Fact가 발견된 source document와 asset을 연결하여 evidence를 보존합니다.",
+          "start_template": "asset:{asset_id}",
+          "type": "MENTIONED_IN",
+          "end_template": "document:{document_id}",
+          "when_field_present": "document_id"
+        }
+      ]
+    }
+  }
+}

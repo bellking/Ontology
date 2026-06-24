@@ -1,0 +1,384 @@
+@prefix cfihos: <https://example.com/reference/cfihos#> .
+@prefix iso14224: <https://example.com/reference/iso14224#> .
+@prefix iso15926: <https://example.com/reference/iso15926#> .
+@prefix oa: <https://example.com/ontology-agent/core#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+oa:Asset a rdfs:Class ;
+    rdfs:label "Asset" ;
+    rdfs:comment "Maintainable equipment item synchronized from EAM or CFIHOS handover data." ;
+    rdfs:subClassOf oa:PhysicalObject ;
+    oa:mappedToStandard cfihos:Asset .
+
+oa:Document a rdfs:Class ;
+    rdfs:label "Document" ;
+    rdfs:comment "Datasheet, manual, inspection report, RCA report, or maintenance narrative." .
+
+oa:EquipmentClass a rdfs:Class ;
+    rdfs:label "Equipment Class" ;
+    rdfs:comment "Reference class for pumps, vessels, exchangers, valves, instruments, and other equipment." ;
+    oa:mappedToStandard iso14224:EquipmentClass .
+
+oa:ExtractedFact a rdfs:Class ;
+    rdfs:label "Extracted Fact" ;
+    rdfs:comment "Fact extracted from structured or unstructured source data with provenance." .
+
+oa:FailureMechanism a rdfs:Class ;
+    rdfs:label "Failure Mechanism" ;
+    rdfs:comment "Physical or chemical mechanism that causes degradation or failure." .
+
+oa:FailureMode a rdfs:Class ;
+    rdfs:label "Failure Mode" ;
+    rdfs:comment "ISO 14224-style observed or credible failure mode." ;
+    oa:mappedToStandard iso14224:FailureMode .
+
+oa:FunctionalObject a rdfs:Class ;
+    rdfs:label "Functional Object" ;
+    rdfs:comment "A functional role or system position fulfilled by physical assets." .
+
+oa:MaintenanceActivity a rdfs:Class ;
+    rdfs:label "Maintenance Activity" ;
+    rdfs:comment "Preventive, corrective, predictive, or inspection maintenance activity." ;
+    oa:mappedToStandard iso14224:MaintenanceActivity .
+
+oa:MeasurementPoint a rdfs:Class ;
+    rdfs:label "Measurement Point" ;
+    rdfs:comment "RTDB historian tag, sensor, lab tag, or calculated reliability signal." .
+
+oa:PhysicalObject a rdfs:Class ;
+    rdfs:label "Physical Object" ;
+    rdfs:comment "An object with physical existence, aligned to ISO 15926 Part 2 ideas." ;
+    oa:mappedToStandard iso15926:PART2_PossibleIndividual .
+
+oa:ReliabilityEvent a rdfs:Class ;
+    rdfs:label "Reliability Event" ;
+    rdfs:comment "Failure, alarm, trip, abnormal condition, repair, or inspection finding." .
+
+oa:System a rdfs:Class ;
+    rdfs:label "System" ;
+    rdfs:comment "Process, utility, package, or maintainable system boundary." .
+
+oa:Tag a rdfs:Class ;
+    rdfs:label "Engineering Tag" ;
+    rdfs:comment "Plant tag from P&ID, line list, instrument index, or CFIHOS tag register." ;
+    oa:mappedToStandard cfihos:Tag .
+
+oa:WorkOrder a rdfs:Class ;
+    rdfs:label "Work Order" ;
+    rdfs:comment "EAM maintenance execution record." .
+
+oa:causedByMechanism a rdf:Property ;
+    rdfs:label "caused by mechanism" .
+
+oa:connectedTo a rdf:Property ;
+    rdfs:label "connected to" .
+
+<https://example.com/ontology-agent/core#entity/system_CDU_Charge> a oa:System ;
+    oa:area "Area-01" ;
+    oa:entityId "system:CDU Charge" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/pid_pid_tags_E_101>,
+        <https://example.com/ontology-agent/core#source/pid_pid_tags_P_101A>,
+        <https://example.com/ontology-agent/core#source/pid_pid_tags_V_101> ;
+    oa:hasTag <https://example.com/ontology-agent/core#entity/tag_E_101>,
+        <https://example.com/ontology-agent/core#entity/tag_P_101A>,
+        <https://example.com/ontology-agent/core#entity/tag_V_101> ;
+    oa:name "CDU Charge" .
+
+<https://example.com/ontology-agent/core#entity/work_order_WO_90001> a oa:WorkOrder ;
+    oa:entityId "work_order:WO-90001" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/eam_eam_assets_P_101A> ;
+    oa:hasAsset <https://example.com/ontology-agent/core#entity/asset_A_000101> ;
+    oa:work_order_id "WO-90001" ;
+    oa:work_order_type "Corrective" .
+
+<https://example.com/ontology-agent/core#entity/work_order_WO_90022> a oa:WorkOrder ;
+    oa:entityId "work_order:WO-90022" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/eam_eam_assets_E_101> ;
+    oa:hasAsset <https://example.com/ontology-agent/core#entity/asset_A_000201> ;
+    oa:work_order_id "WO-90022" ;
+    oa:work_order_type "Preventive" .
+
+<https://example.com/ontology-agent/core#entity/work_order_WO_90035> a oa:WorkOrder ;
+    oa:entityId "work_order:WO-90035" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/eam_eam_assets_V_101> ;
+    oa:hasAsset <https://example.com/ontology-agent/core#entity/asset_A_000301> ;
+    oa:work_order_id "WO-90035" ;
+    oa:work_order_type "Inspection" .
+
+oa:extractedFrom a rdf:Property ;
+    rdfs:label "extracted from" .
+
+oa:hasAsset a rdf:Property ;
+    rdfs:label "has asset" .
+
+oa:hasCriticality a rdf:Property ;
+    rdfs:label "has criticality" .
+
+oa:hasEquipmentClass a rdf:Property ;
+    rdfs:label "has equipment class" .
+
+oa:hasFailureMode a rdf:Property ;
+    rdfs:label "has failure mode" .
+
+oa:hasSourceSystem a rdf:Property ;
+    rdfs:label "has source system" .
+
+oa:hasTag a rdf:Property ;
+    rdfs:label "has tag" .
+
+oa:mappedToStandard a rdf:Property ;
+    rdfs:label "mapped to standard" .
+
+oa:measuredBy a rdf:Property ;
+    rdfs:label "measured by" .
+
+oa:mentionedIn a rdf:Property ;
+    rdfs:label "mentioned in" .
+
+oa:mitigatedBy a rdf:Property ;
+    rdfs:label "mitigated by" .
+
+oa:partOf a rdf:Property ;
+    rdfs:label "part of" .
+
+<https://example.com/ontology-agent/core#entity/asset_A_000101> a oa:Asset ;
+    oa:asset_id "A-000101" ;
+    oa:criticality "5" ;
+    oa:entityId "asset:A-000101" ;
+    oa:equipment_class "Centrifugal Pump" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/document_document_facts_F_001>,
+        <https://example.com/ontology-agent/core#source/document_document_facts_F_002>,
+        <https://example.com/ontology-agent/core#source/eam_eam_assets_P_101A> ;
+    oa:hasEquipmentClass <https://example.com/ontology-agent/core#entity/equipment_class_Centrifugal_Pump> ;
+    oa:hasFailureMode <https://example.com/ontology-agent/core#entity/failure_mode_Bearing_overheating>,
+        <https://example.com/ontology-agent/core#entity/failure_mode_External_leakage> ;
+    oa:hasTag <https://example.com/ontology-agent/core#entity/tag_P_101A> ;
+    oa:maintenance_strategy "Condition Based" ;
+    oa:mentionedIn <https://example.com/ontology-agent/core#entity/document_MAN_P101>,
+        <https://example.com/ontology-agent/core#entity/document_RCA_2026_001> ;
+    oa:name "Charge Pump A" ;
+    oa:source_system "eam_assets" .
+
+<https://example.com/ontology-agent/core#entity/asset_A_000201> a oa:Asset ;
+    oa:asset_id "A-000201" ;
+    oa:criticality "4" ;
+    oa:entityId "asset:A-000201" ;
+    oa:equipment_class "Shell and Tube Exchanger" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/document_document_facts_F_003>,
+        <https://example.com/ontology-agent/core#source/eam_eam_assets_E_101> ;
+    oa:hasEquipmentClass <https://example.com/ontology-agent/core#entity/equipment_class_Shell_and_Tube_Exchanger> ;
+    oa:hasFailureMode <https://example.com/ontology-agent/core#entity/failure_mode_Fouling> ;
+    oa:hasTag <https://example.com/ontology-agent/core#entity/tag_E_101> ;
+    oa:maintenance_strategy "Time Based" ;
+    oa:mentionedIn <https://example.com/ontology-agent/core#entity/document_INSP_E101_2026> ;
+    oa:name "Feed Preheat Exchanger" ;
+    oa:source_system "eam_assets" .
+
+<https://example.com/ontology-agent/core#entity/asset_A_000301> a oa:Asset ;
+    oa:asset_id "A-000301" ;
+    oa:criticality "3" ;
+    oa:entityId "asset:A-000301" ;
+    oa:equipment_class "Pressure Vessel" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/eam_eam_assets_V_101> ;
+    oa:hasEquipmentClass <https://example.com/ontology-agent/core#entity/equipment_class_Pressure_Vessel> ;
+    oa:hasTag <https://example.com/ontology-agent/core#entity/tag_V_101> ;
+    oa:maintenance_strategy "Risk Based" ;
+    oa:name "Desalter Inlet Vessel" ;
+    oa:source_system "eam_assets" .
+
+<https://example.com/ontology-agent/core#entity/document_INSP_E101_2026> a oa:Document ;
+    oa:document_type "Inspection Report" ;
+    oa:entityId "document:INSP-E101-2026" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/document_document_facts_F_003> ;
+    oa:source_system "document_facts" ;
+    oa:title "Feed Preheat Exchanger Inspection Report" .
+
+<https://example.com/ontology-agent/core#entity/document_MAN_P101> a oa:Document ;
+    oa:document_type "Manual" ;
+    oa:entityId "document:MAN-P101" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/document_document_facts_F_002> ;
+    oa:source_system "document_facts" ;
+    oa:title "Charge Pump Maintenance Manual" .
+
+<https://example.com/ontology-agent/core#entity/document_RCA_2026_001> a oa:Document ;
+    oa:document_type "RCA Report" ;
+    oa:entityId "document:RCA-2026-001" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/document_document_facts_F_001> ;
+    oa:source_system "document_facts" ;
+    oa:title "Charge Pump A Seal Failure RCA" .
+
+<https://example.com/ontology-agent/core#entity/equipment_class_Centrifugal_Pump> a oa:EquipmentClass ;
+    oa:entityId "equipment_class:Centrifugal Pump" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/eam_eam_assets_P_101A> ;
+    oa:iso14224_taxonomy "Rotating Equipment/Pump" ;
+    oa:name "Centrifugal Pump" .
+
+<https://example.com/ontology-agent/core#entity/equipment_class_Pressure_Vessel> a oa:EquipmentClass ;
+    oa:entityId "equipment_class:Pressure Vessel" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/eam_eam_assets_V_101> ;
+    oa:iso14224_taxonomy "Static Equipment/Vessel" ;
+    oa:name "Pressure Vessel" .
+
+<https://example.com/ontology-agent/core#entity/equipment_class_Shell_and_Tube_Exchanger> a oa:EquipmentClass ;
+    oa:entityId "equipment_class:Shell and Tube Exchanger" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/eam_eam_assets_E_101> ;
+    oa:iso14224_taxonomy "Heat Transfer/Exchanger" ;
+    oa:name "Shell and Tube Exchanger" .
+
+<https://example.com/ontology-agent/core#entity/failure_mode_Bearing_overheating> a oa:FailureMode ;
+    oa:confidence 7.8e-01 ;
+    oa:entityId "failure_mode:Bearing overheating" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/document_document_facts_F_002> ;
+    oa:mitigatedBy <https://example.com/ontology-agent/core#entity/maintenance_activity_Trend_vibration_and_bearing_temperature> ;
+    oa:name "Bearing overheating" .
+
+<https://example.com/ontology-agent/core#entity/failure_mode_External_leakage> a oa:FailureMode ;
+    oa:confidence 8.6e-01 ;
+    oa:entityId "failure_mode:External leakage" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/document_document_facts_F_001> ;
+    oa:mitigatedBy <https://example.com/ontology-agent/core#entity/maintenance_activity_Inspect_mechanical_seal_flush_plan> ;
+    oa:name "External leakage" .
+
+<https://example.com/ontology-agent/core#entity/failure_mode_Fouling> a oa:FailureMode ;
+    oa:confidence 8.2e-01 ;
+    oa:entityId "failure_mode:Fouling" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/document_document_facts_F_003> ;
+    oa:mitigatedBy <https://example.com/ontology-agent/core#entity/maintenance_activity_Schedule_chemical_cleaning> ;
+    oa:name "Fouling" .
+
+<https://example.com/ontology-agent/core#entity/maintenance_activity_Inspect_mechanical_seal_flush_plan> a oa:MaintenanceActivity ;
+    oa:entityId "maintenance_activity:Inspect mechanical seal flush plan" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/document_document_facts_F_001> ;
+    oa:name "Inspect mechanical seal flush plan" .
+
+<https://example.com/ontology-agent/core#entity/maintenance_activity_Schedule_chemical_cleaning> a oa:MaintenanceActivity ;
+    oa:entityId "maintenance_activity:Schedule chemical cleaning" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/document_document_facts_F_003> ;
+    oa:name "Schedule chemical cleaning" .
+
+<https://example.com/ontology-agent/core#entity/maintenance_activity_Trend_vibration_and_bearing_temperature> a oa:MaintenanceActivity ;
+    oa:entityId "maintenance_activity:Trend vibration and bearing temperature" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/document_document_facts_F_002> ;
+    oa:name "Trend vibration and bearing temperature" .
+
+<https://example.com/ontology-agent/core#entity/measurement_point_PI_E101_DP> a oa:MeasurementPoint ;
+    oa:entityId "measurement_point:PI.E101.DP" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/rtdb_rtdb_points_E_101> ;
+    oa:name "Feed preheat exchanger differential pressure" ;
+    oa:point_id "PI.E101.DP" ;
+    oa:signal_type "Differential Pressure" ;
+    oa:source_system "rtdb_points" ;
+    oa:unit "kPa" .
+
+<https://example.com/ontology-agent/core#entity/measurement_point_PI_P101A_DE_TEMP> a oa:MeasurementPoint ;
+    oa:entityId "measurement_point:PI.P101A.DE_TEMP" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/rtdb_rtdb_points_P_101A> ;
+    oa:name "Charge Pump A drive-end bearing temperature" ;
+    oa:point_id "PI.P101A.DE_TEMP" ;
+    oa:signal_type "Temperature" ;
+    oa:source_system "rtdb_points" ;
+    oa:unit "C" .
+
+<https://example.com/ontology-agent/core#entity/measurement_point_PI_P101A_VIB> a oa:MeasurementPoint ;
+    oa:entityId "measurement_point:PI.P101A.VIB" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/rtdb_rtdb_points_P_101A> ;
+    oa:name "Charge Pump A vibration" ;
+    oa:point_id "PI.P101A.VIB" ;
+    oa:signal_type "Vibration" ;
+    oa:source_system "rtdb_points" ;
+    oa:unit "mm/s" .
+
+<https://example.com/ontology-agent/core#entity/tag_P_101A> a oa:Tag ;
+    oa:connectedTo <https://example.com/ontology-agent/core#entity/tag_E_101> ;
+    oa:entityId "tag:P-101A" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/eam_eam_assets_P_101A>,
+        <https://example.com/ontology-agent/core#source/pid_pid_tags_P_101A>,
+        <https://example.com/ontology-agent/core#source/rtdb_rtdb_points_P_101A> ;
+    oa:line_number "P-1001" ;
+    oa:measuredBy <https://example.com/ontology-agent/core#entity/measurement_point_PI_P101A_DE_TEMP>,
+        <https://example.com/ontology-agent/core#entity/measurement_point_PI_P101A_VIB> ;
+    oa:name "P-101A" ;
+    oa:pid_drawing "PID- CDU-001" ;
+    oa:service "Charge pump" ;
+    oa:source_system "pid_tags" .
+
+<https://example.com/ontology-agent/core#source/pid_pid_tags_E_101> a oa:ExtractedFact ;
+    oa:externalId "E-101" ;
+    oa:sourceId "pid_tags" ;
+    oa:sourceKind "pid" .
+
+<https://example.com/ontology-agent/core#source/pid_pid_tags_P_101A> a oa:ExtractedFact ;
+    oa:externalId "P-101A" ;
+    oa:sourceId "pid_tags" ;
+    oa:sourceKind "pid" .
+
+<https://example.com/ontology-agent/core#source/pid_pid_tags_V_101> a oa:ExtractedFact ;
+    oa:externalId "V-101" ;
+    oa:sourceId "pid_tags" ;
+    oa:sourceKind "pid" .
+
+<https://example.com/ontology-agent/core#source/rtdb_rtdb_points_E_101> a oa:ExtractedFact ;
+    oa:externalId "E-101" ;
+    oa:sourceId "rtdb_points" ;
+    oa:sourceKind "rtdb" .
+
+<https://example.com/ontology-agent/core#entity/tag_E_101> a oa:Tag ;
+    oa:connectedTo <https://example.com/ontology-agent/core#entity/tag_V_101> ;
+    oa:entityId "tag:E-101" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/eam_eam_assets_E_101>,
+        <https://example.com/ontology-agent/core#source/pid_pid_tags_E_101>,
+        <https://example.com/ontology-agent/core#source/rtdb_rtdb_points_E_101> ;
+    oa:line_number "P-1001" ;
+    oa:measuredBy <https://example.com/ontology-agent/core#entity/measurement_point_PI_E101_DP> ;
+    oa:name "E-101" ;
+    oa:pid_drawing "PID-CDU-001" ;
+    oa:service "Feed preheat exchanger" ;
+    oa:source_system "pid_tags" .
+
+<https://example.com/ontology-agent/core#entity/tag_V_101> a oa:Tag ;
+    oa:entityId "tag:V-101" ;
+    oa:extractedFrom <https://example.com/ontology-agent/core#source/eam_eam_assets_V_101>,
+        <https://example.com/ontology-agent/core#source/pid_pid_tags_V_101> ;
+    oa:line_number "P-1002" ;
+    oa:name "V-101" ;
+    oa:pid_drawing "PID-CDU-002" ;
+    oa:service "Desalter inlet vessel" ;
+    oa:source_system "pid_tags" .
+
+<https://example.com/ontology-agent/core#source/rtdb_rtdb_points_P_101A> a oa:ExtractedFact ;
+    oa:externalId "P-101A" ;
+    oa:sourceId "rtdb_points" ;
+    oa:sourceKind "rtdb" .
+
+<https://example.com/ontology-agent/core#source/document_document_facts_F_001> a oa:ExtractedFact ;
+    oa:externalId "F-001" ;
+    oa:sourceId "document_facts" ;
+    oa:sourceKind "document" .
+
+<https://example.com/ontology-agent/core#source/document_document_facts_F_002> a oa:ExtractedFact ;
+    oa:externalId "F-002" ;
+    oa:sourceId "document_facts" ;
+    oa:sourceKind "document" .
+
+<https://example.com/ontology-agent/core#source/document_document_facts_F_003> a oa:ExtractedFact ;
+    oa:externalId "F-003" ;
+    oa:sourceId "document_facts" ;
+    oa:sourceKind "document" .
+
+<https://example.com/ontology-agent/core#source/eam_eam_assets_E_101> a oa:ExtractedFact ;
+    oa:externalId "E-101" ;
+    oa:sourceId "eam_assets" ;
+    oa:sourceKind "eam" .
+
+<https://example.com/ontology-agent/core#source/eam_eam_assets_P_101A> a oa:ExtractedFact ;
+    oa:externalId "P-101A" ;
+    oa:sourceId "eam_assets" ;
+    oa:sourceKind "eam" .
+
+<https://example.com/ontology-agent/core#source/eam_eam_assets_V_101> a oa:ExtractedFact ;
+    oa:externalId "V-101" ;
+    oa:sourceId "eam_assets" ;
+    oa:sourceKind "eam" .
+

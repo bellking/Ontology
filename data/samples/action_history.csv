@@ -1,0 +1,42 @@
+# 조치/정비 이력 샘플입니다.
+# action_id: 조치 이력 고유 id입니다.
+# event_id: 관련 장애 이벤트 id입니다. 장애 이력과 연결됩니다.
+# work_order_id: EAM work order id입니다.
+# asset_id/tag: 조치 대상 asset과 engineering tag입니다.
+# action_date: 조치 수행 또는 완료 일자입니다.
+# action_type: Corrective, Preventive, Inspection, Calibration 등 조치 유형입니다.
+# action_summary: 현장 조치 요약입니다.
+# result: 조치 결과입니다.
+# follow_up_required: 후속 조치 필요 여부입니다.
+# performed_by: 조치 수행 부서 또는 팀입니다.
+action_id,event_id,work_order_id,asset_id,tag,action_date,action_type,action_summary,result,follow_up_required,performed_by
+ACT-2026-0001,FE-2026-0001,WO-90001,A-000101,P-101A,2026-01-14,Corrective,Flushed seal plan and replaced mechanical seal,Returned to service,Yes,Rotating Maintenance
+ACT-2026-0002,FE-2026-0002,WO-90008,A-000101,P-101A,2026-02-08,Corrective,Changed bearing oil and checked alignment,Temperature normalized,No,Rotating Maintenance
+ACT-2026-0003,FE-2026-0003,WO-90022,A-000201,E-101,2026-02-23,Preventive,Performed online chemical cleaning,DP reduced,Yes,Static Maintenance
+ACT-2026-0004,FE-2026-0004,WO-90041,A-000401,FV-101,2026-03-02,Corrective,Adjusted packing and recalibrated positioner,Oscillation removed,No,Instrument Maintenance
+ACT-2026-0005,FE-2026-0005,WO-90124,A-000701,E-201,2026-03-20,Corrective,Isolated leaking bundle and plugged tubes,Leak stopped,Yes,Static Maintenance
+ACT-2026-0006,FE-2026-0006,WO-90201,A-001001,K-401,2026-04-04,Corrective,Cleaned rotor and balanced compressor,Trip cleared,Yes,Rotating Maintenance
+ACT-2026-0007,FE-2026-0007,WO-90214,A-001101,E-401,2026-04-19,Preventive,Backflushed cooler and adjusted wash oil rate,DP trend improved,Yes,Static Maintenance
+ACT-2026-0008,FE-2026-0008,WO-90101,A-000601,P-201A,2026-05-03,Corrective,Cleaned suction strainer and verified NPSH margin,Flow stabilized,No,Operations
+ACT-2026-0009,FE-2026-0009,WO-90145,A-000901,C-301,2026-05-29,Inspection,Reduced feed rate and inspected tower DP trend,DP stabilized,Yes,Process Engineering
+ACT-2026-0010,FE-2026-0010,WO-90012,A-000102,P-101B,2026-06-11,Corrective,Replaced starter contactor and performed start test,Standby readiness restored,No,Electrical Maintenance
+ACT-2026-0011,FE-2026-0011,WO-90301,A-001301,P-501A,2026-06-16,Corrective,Realigned coupling and checked vibration trend,Vibration reduced,No,Rotating Maintenance
+ACT-2026-0012,FE-2026-0012,WO-90314,A-001401,E-501,2026-06-18,Preventive,Performed biocide shock and exchanger backwash,DP improved,Yes,Utility Operations
+ACT-2026-0013,FE-2026-0013,WO-90325,A-001501,CT-501,2026-06-20,Corrective,Adjusted fan blade pitch and cleaned fill,Cooling duty restored,Yes,Utility Maintenance
+ACT-2026-0014,FE-2026-0014,WO-90401,A-001701,P-601A,2026-06-22,Corrective,Changed oil and inspected bearing housing,Bearing temperature normalized,Yes,Rotating Maintenance
+ACT-2026-0015,FE-2026-0015,WO-90420,A-001801,B-601,2026-06-25,Corrective,Cleaned burner tips and tuned combustion,Oxygen stabilized,No,Utility Maintenance
+ACT-2026-0016,FE-2026-0016,WO-90442,A-002001,LT-601,2026-06-28,Calibration,Cleared impulse line and recalibrated transmitter,Level reading matched gauge,No,Instrument Maintenance
+ACT-2026-0017,FE-2026-0017,WO-90501,A-002101,P-701A,2026-07-02,Corrective,Replaced seal faces and checked flush flow,Leak stopped,Yes,Rotating Maintenance
+ACT-2026-0018,FE-2026-0018,WO-90518,A-002201,T-701,2026-07-04,Corrective,Reduced hydrocarbon carryover and dosed antifoam,DP stabilized,Yes,Process Engineering
+ACT-2026-0019,FE-2026-0019,WO-90524,A-002301,E-701,2026-07-07,Preventive,Washed air cooler fins and checked fan motor,Outlet temperature improved,No,Static Maintenance
+ACT-2026-0020,FE-2026-0020,WO-90601,A-002501,P-801A,2026-07-10,Corrective,Restored suction level and inspected impeller,Cavitation noise removed,No,Operations
+ACT-2026-0021,FE-2026-0021,WO-90618,A-002601,T-801,2026-07-13,Corrective,Reduced feed and adjusted steam stripping rate,Column DP normalized,Yes,Process Engineering
+ACT-2026-0022,FE-2026-0022,WO-90624,A-002701,E-801,2026-07-15,Corrective,Plugged leaking tubes and planned bundle replacement,Leak isolated,Yes,Static Maintenance
+ACT-2026-0023,FE-2026-0023,WO-90701,A-002901,P-901A,2026-07-19,Corrective,Cleaned impeller and performed field balance,Compressor returned to service,Yes,Rotating Maintenance
+ACT-2026-0024,FE-2026-0024,WO-90714,A-003001,E-901,2026-07-21,Preventive,Adjusted wash oil and scheduled exchanger cleaning,DP trend stabilized,Yes,Process Engineering
+ACT-2026-0025,FE-2026-0025,WO-90721,A-003101,R-901,2026-07-24,Corrective,Reduced reactor severity and checked thermocouple health,Temperature excursion stopped,Yes,Process Engineering
+ACT-2026-0026,FE-2026-0026,WO-90732,A-003201,V-901,2026-07-26,Corrective,Tuned level controller and inspected control valve,Level stabilized,No,Instrument Maintenance
+ACT-2026-0027,FE-2026-0027,WO-90801,A-003301,P-1001A,2026-07-29,Corrective,Inspected impeller clearance and adjusted recycle,Discharge pressure recovered,Yes,Rotating Maintenance
+ACT-2026-0028,FE-2026-0028,WO-90822,A-003401,TK-1001,2026-08-01,Corrective,Started transfer pump and revised tank transfer plan,Level returned normal,No,Operations
+ACT-2026-0029,FE-2026-0029,WO-90842,A-003501,LT-1001,2026-08-03,Corrective,Tightened cable termination and loop checked signal,Signal restored,No,Instrument Maintenance
+ACT-2026-0030,FE-2026-0030,WO-90851,A-003601,FV-1001,2026-08-05,Corrective,Drained actuator air filter and stroked valve,Valve response improved,Yes,Instrument Maintenance

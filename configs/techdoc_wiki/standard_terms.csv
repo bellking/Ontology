@@ -1,0 +1,13 @@
+canonical_term,term_type,definition,synonyms,domain,owner,status
+Mechanical Seal,Equipment Part,펌프/회전기계 축 밀봉 부품,mech seal|seal assy|메카니컬씰|기계식 씰,Rotating Equipment,Maintenance,approved
+Seal Flush Plan,Maintenance Concept,Mechanical seal 냉각/세정/압력 유지를 위한 flush 구성,flush plan|seal flushing|씰 플러싱|API Plan 32,Rotating Equipment,Reliability,approved
+Bearing Overheating,Failure Mode,베어링 온도가 허용 기준을 초과하는 장애 모드,bearing high temp|bearing temp high|베어링 과열|DE temp high,Rotating Equipment,Reliability,approved
+External Leakage,Failure Mode,설비 외부로 유체가 누출되는 장애 모드,leak|leakage|external leak|외부누설|누유,Static/Rotating Equipment,Reliability,approved
+Differential Pressure,Measurement,입구와 출구 사이 압력 차이,DP|dP|diff pressure|차압|압력차,Process/Heat Transfer,Process Engineering,approved
+Fouling,Failure Mechanism,열교환기/라인/컬럼 내부 침적에 따른 성능 저하,deposit|scaling|오염|파울링|침적,Heat Transfer,Process Engineering,approved
+Work Order,Maintenance Record,정비 작업을 계획/수행/완료하기 위한 EAM 작업 단위,WO|workorder|작업오더|정비오더,Maintenance,EAM,approved
+Root Cause Analysis,Document Type,장애의 근본원인을 분석하고 재발방지책을 정의한 문서,RCA|root cause|근본원인분석|원인분석,Reliability,Reliability,approved
+Inspection Finding,Inspection Result,점검/검사에서 발견된 이상 또는 관찰 결과,finding|inspection result|점검결과|검사소견,Inspection,Inspection,approved
+Corrective Maintenance,Maintenance Strategy,고장 발생 후 복구를 위한 정비,CM|corrective action|사후정비|고장정비,Maintenance,Maintenance,approved
+Preventive Maintenance,Maintenance Strategy,일정/주기 기반으로 고장을 예방하는 정비,PM|preventive action|예방정비|정기정비,Maintenance,Maintenance,approved
+Condition Based Maintenance,Maintenance Strategy,상태 감시 결과를 기준으로 수행하는 정비,CBM|condition monitoring|상태기반정비|예지정비,Maintenance,Reliability,approved

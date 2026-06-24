@@ -1,0 +1,10 @@
+source_type: nas
+source_id: NAS-INSP-E101-2026
+title: E-101 Feed Preheat Exchanger Inspection Report
+format: PDF
+path: /NAS/Inspection/CDU/E-101_Inspection_Report.pdf
+
+Inspection Finding:
+E-101 shows increasing DP and reduced heat duty. The report describes fouling and deposit on tube side.
+Recommended preventive action is online chemical cleaning and wash oil optimization.
+If diff pressure remains high after cleaning, bundle inspection should be planned in next shutdown.

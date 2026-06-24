@@ -1,0 +1,52 @@
+# RTDB/historian point metadata 샘플입니다.
+# point_id: PI, IP.21, PHD 등 RTDB의 unique historian tag 또는 calculated point id입니다.
+# point_name: reliability engineer와 agent가 읽을 수 있는 signal name입니다.
+# tag: 이 signal이 관찰하는 engineering tag이며, mapping layer가 P&ID/EAM tag와 연결합니다.
+# unit: trend interpretation과 future analytics에 필요한 engineering unit입니다.
+# signal_type: vibration, temperature, pressure, flow 등 reliability signal category입니다.
+point_id,point_name,tag,unit,signal_type
+PI.P101A.VIB,Charge Pump A vibration,P-101A,mm/s,Vibration
+PI.P101A.DE_TEMP,Charge Pump A drive-end bearing temperature,P-101A,C,Temperature
+PI.E101.DP,Feed preheat exchanger differential pressure,E-101,kPa,Differential Pressure
+PI.P101A.DISCH_PRESS,Charge Pump A discharge pressure,P-101A,kPa,Pressure
+PI.P101B.VIB,Charge Pump B vibration,P-101B,mm/s,Vibration
+PI.FV101.POS,Charge flow control valve position,FV-101,%,Valve Position
+PI.TT101.PV,Charge discharge temperature,TT-101,C,Temperature
+PI.P201A.VIB,Reflux Pump A vibration,P-201A,mm/s,Vibration
+PI.E201.OUT_TEMP,Overhead condenser outlet temperature,E-201,C,Temperature
+PI.E201.DP,Overhead condenser differential pressure,E-201,kPa,Differential Pressure
+PI.C301.TOP_PRESS,Main fractionator top pressure,C-301,kPa,Pressure
+PI.K401.VIB,Wet gas compressor vibration,K-401,mm/s,Vibration
+PI.K401.SURGE_MARGIN,Wet gas compressor surge margin,K-401,%,Calculated
+PI.E401.DP,Compressor interstage cooler differential pressure,E-401,kPa,Differential Pressure
+PI.V401.LEVEL,Interstage knockout drum level,V-401,%,Level
+PI.P501A.VIB,Cooling Water Pump A vibration,P-501A,mm/s,Vibration
+PI.P501A.DISCH_PRESS,Cooling Water Pump A discharge pressure,P-501A,kPa,Pressure
+PI.P501B.VIB,Cooling Water Pump B vibration,P-501B,mm/s,Vibration
+PI.E501.DP,Cooling water exchanger differential pressure,E-501,kPa,Differential Pressure
+PI.CT501.BASIN_TEMP,Cooling tower basin temperature,CT-501,C,Temperature
+PI.XV501.STATUS,Cooling water isolation valve status,XV-501,open/close,Discrete
+PI.P601A.VIB,Boiler feedwater pump A vibration,P-601A,mm/s,Vibration
+PI.P601A.DE_TEMP,Boiler feedwater pump A bearing temperature,P-601A,C,Temperature
+PI.P601B.VIB,Boiler feedwater pump B vibration,P-601B,mm/s,Vibration
+PI.B601.STEAM_PRESS,Package boiler steam pressure,B-601,kPa,Pressure
+PI.B601.O2,Package boiler stack oxygen,B-601,%,Analyzer
+PI.LT601.PV,Boiler drum level,LT-601,%,Level
+PI.P701A.VIB,Amine circulation pump vibration,P-701A,mm/s,Vibration
+PI.T701.DP,Amine absorber differential pressure,T-701,kPa,Differential Pressure
+PI.E701.OUT_TEMP,Lean amine cooler outlet temperature,E-701,C,Temperature
+PI.V701.PRESS,Rich amine flash drum pressure,V-701,kPa,Pressure
+PI.P801A.VIB,Sour water pump vibration,P-801A,mm/s,Vibration
+PI.T801.TOP_TEMP,Sour water stripper top temperature,T-801,C,Temperature
+PI.E801.STEAM_FLOW,Stripper reboiler steam flow,E-801,t/h,Flow
+PI.V801.LEVEL,Stripper overhead drum level,V-801,%,Level
+PI.P901A.VIB,Hydrogen recycle compressor vibration,P-901A,mm/s,Vibration
+PI.P901A.DISCH_TEMP,Hydrogen recycle compressor discharge temperature,P-901A,C,Temperature
+PI.E901.DP,Hydrogen feed exchanger differential pressure,E-901,kPa,Differential Pressure
+PI.R901.BED_TEMP,Hydrotreating reactor bed temperature,R-901,C,Temperature
+PI.V901.PRESS,High pressure separator pressure,V-901,kPa,Pressure
+PI.P1001A.VIB,Slop oil transfer pump vibration,P-1001A,mm/s,Vibration
+PI.TK1001.LEVEL,Slop oil tank level,TK-1001,%,Level
+PI.LT1001.PV,Slop oil tank level transmitter PV,LT-1001,%,Level
+PI.FV1001.POS,Slop oil transfer flow valve position,FV-1001,%,Valve Position
+PI.P1001A.DISCH_PRESS,Slop oil transfer pump discharge pressure,P-1001A,kPa,Pressure

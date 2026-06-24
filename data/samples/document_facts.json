@@ -1,0 +1,35 @@
+[
+  {
+    "_comment": "RCA report fact입니다. Asset을 추출된 failure mode 및 권고 maintenance activity와 confidence 값으로 연결합니다.",
+    "fact_id": "F-001",
+    "document_id": "RCA-2026-001",
+    "title": "Charge Pump A Seal Failure RCA",
+    "document_type": "RCA Report",
+    "asset_id": "A-000101",
+    "failure_mode": "External leakage",
+    "maintenance_activity": "Inspect mechanical seal flush plan",
+    "confidence": 0.86
+  },
+  {
+    "_comment": "Manual fact입니다. Manual guidance가 credible failure mode와 연결된 maintenance activity로 변환되는 예시입니다.",
+    "fact_id": "F-002",
+    "document_id": "MAN-P101",
+    "title": "Charge Pump Maintenance Manual",
+    "document_type": "Manual",
+    "asset_id": "A-000101",
+    "failure_mode": "Bearing overheating",
+    "maintenance_activity": "Trend vibration and bearing temperature",
+    "confidence": 0.78
+  },
+  {
+    "_comment": "Inspection report fact입니다. Static equipment 또는 exchanger finding이 reliability context로 매핑되는 예시입니다.",
+    "fact_id": "F-003",
+    "document_id": "INSP-E101-2026",
+    "title": "Feed Preheat Exchanger Inspection Report",
+    "document_type": "Inspection Report",
+    "asset_id": "A-000201",
+    "failure_mode": "Fouling",
+    "maintenance_activity": "Schedule chemical cleaning",
+    "confidence": 0.82
+  }
+]

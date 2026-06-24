@@ -1,0 +1,48 @@
+# P&ID tag register 샘플입니다.
+# tag: P&ID 도면에서 추출한 engineering tag입니다.
+# service: Ontology node를 풍부하게 설명하기 위한 service description입니다.
+# line_number: 해당 tag와 연결된 process line 식별자입니다.
+# drawing: P&ID drawing number 또는 source drawing id입니다.
+# system: tag를 그룹화하는 functional/process system boundary입니다.
+# area: plant area 또는 unit location입니다.
+# connected_to: CONNECTED_TO 관계를 만들 downstream 또는 related tag입니다.
+tag,service,line_number,drawing,system,area,connected_to
+P-101A,Charge pump,P-1001,PID- CDU-001,CDU Charge,Area-01,E-101
+P-101B,Standby charge pump,P-1001,PID-CDU-001,CDU Charge,Area-01,E-101
+E-101,Feed preheat exchanger,P-1001,PID-CDU-001,CDU Charge,Area-01,V-101
+V-101,Desalter inlet vessel,P-1002,PID-CDU-002,CDU Charge,Area-01,
+FV-101,Charge flow control valve,P-1001,PID-CDU-001,CDU Charge,Area-01,P-101A
+TT-101,Charge pump discharge temperature,P-1001,PID-CDU-001,CDU Charge,Area-01,P-101A
+P-201A,Reflux pump,P-2001,PID-CDU-010,CDU Fractionation,Area-02,E-201
+E-201,Overhead condenser,P-2002,PID-CDU-011,CDU Fractionation,Area-02,V-201
+V-201,Reflux drum,P-2003,PID-CDU-012,CDU Fractionation,Area-02,P-201A
+C-301,Main fractionator column,P-3001,PID-CDU-020,CDU Fractionation,Area-02,E-201
+K-401,Wet gas compressor,K-4001,PID-FCC-001,FCC Gas Recovery,Area-04,E-401
+E-401,Compressor interstage cooler,K-4002,PID-FCC-002,FCC Gas Recovery,Area-04,V-401
+V-401,Interstage knockout drum,K-4003,PID-FCC-003,FCC Gas Recovery,Area-04,K-401
+P-501A,Cooling water circulation pump,CW-5001,PID-UTL-001,Cooling Water System,Area-05,E-501
+P-501B,Standby cooling water pump,CW-5001,PID-UTL-001,Cooling Water System,Area-05,E-501
+E-501,Cooling water exchanger,CW-5002,PID-UTL-002,Cooling Water System,Area-05,CT-501
+CT-501,Cooling tower cell,CW-5003,PID-UTL-003,Cooling Water System,Area-05,P-501A
+XV-501,Cooling water isolation valve,CW-5001,PID-UTL-001,Cooling Water System,Area-05,P-501A
+P-601A,Boiler feedwater pump,BFW-6001,PID-UTL-010,Steam Generation,Area-06,B-601
+P-601B,Standby boiler feedwater pump,BFW-6001,PID-UTL-010,Steam Generation,Area-06,B-601
+B-601,Package boiler,BFW-6002,PID-UTL-011,Steam Generation,Area-06,SH-601
+SH-601,Steam header,BFW-6003,PID-UTL-012,Steam Generation,Area-06,C-301
+LT-601,Boiler drum level transmitter,BFW-6002,PID-UTL-011,Steam Generation,Area-06,B-601
+P-701A,Amine circulation pump,AM-7001,PID-AGR-001,Amine Treating,Area-07,T-701
+T-701,Amine absorber,AM-7002,PID-AGR-002,Amine Treating,Area-07,E-701
+E-701,Lean amine cooler,AM-7003,PID-AGR-003,Amine Treating,Area-07,P-701A
+V-701,Rich amine flash drum,AM-7004,PID-AGR-004,Amine Treating,Area-07,P-701A
+P-801A,Sour water pump,SWS-8001,PID-SWS-001,Sour Water Stripping,Area-08,T-801
+T-801,Sour water stripper,SWS-8002,PID-SWS-002,Sour Water Stripping,Area-08,E-801
+E-801,Stripper reboiler,SWS-8003,PID-SWS-003,Sour Water Stripping,Area-08,T-801
+V-801,Stripper overhead drum,SWS-8004,PID-SWS-004,Sour Water Stripping,Area-08,P-801A
+P-901A,Hydrogen recycle compressor,H2-9001,PID-HDT-001,Hydrotreating,Area-09,E-901
+E-901,Hydrogen feed exchanger,H2-9002,PID-HDT-002,Hydrotreating,Area-09,R-901
+R-901,Hydrotreating reactor,H2-9003,PID-HDT-003,Hydrotreating,Area-09,V-901
+V-901,High pressure separator,H2-9004,PID-HDT-004,Hydrotreating,Area-09,P-901A
+P-1001A,Slop oil transfer pump,SL-10001,PID-OSBL-001,Slop Oil System,Area-10,TK-1001
+TK-1001,Slop oil tank,SL-10002,PID-OSBL-002,Slop Oil System,Area-10,P-1001A
+LT-1001,Slop oil tank level transmitter,SL-10002,PID-OSBL-002,Slop Oil System,Area-10,TK-1001
+FV-1001,Slop oil transfer flow valve,SL-10001,PID-OSBL-001,Slop Oil System,Area-10,P-1001A

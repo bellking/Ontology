@@ -1,0 +1,10 @@
+# Python 실행/빌드 과정에서 자동 생성되는 파일은 git에 올리지 않습니다.
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# 로컬 가상환경은 사용자 환경마다 달라지므로 저장소에서 제외합니다.
+.venv

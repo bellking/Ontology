@@ -1,0 +1,41 @@
+# 장애/고장 이력 샘플입니다.
+# event_id: 장애 이벤트 고유 id입니다.
+# asset_id/tag: 이벤트가 발생한 maintainable asset과 engineering tag입니다.
+# event_date: 장애 발생 또는 감지 일자입니다.
+# failure_mode: ISO 14224 스타일로 정규화할 failure mode 이름입니다.
+# symptom: 운전/정비 현장에서 관찰된 증상입니다.
+# severity: High, Medium, Low 등 상대적 심각도입니다.
+# downtime_hours: 장애로 인한 정지 또는 성능저하 시간입니다.
+# production_loss_krw: 추정 생산 손실 금액입니다.
+# root_cause: RCA 또는 정비 기록에서 파악한 원인입니다.
+event_id,asset_id,tag,event_date,failure_mode,symptom,severity,downtime_hours,production_loss_krw,root_cause
+FE-2026-0001,A-000101,P-101A,2026-01-14,External leakage,Seal pot level decrease and hydrocarbon smell,High,6.5,42000000,Seal flush restriction
+FE-2026-0002,A-000101,P-101A,2026-02-08,Bearing overheating,Drive-end bearing temperature high alarm,Medium,2.0,8500000,Lubrication degradation
+FE-2026-0003,A-000201,E-101,2026-02-21,Fouling,Heat duty reduction and DP increase,Medium,0.0,12000000,Crude salt carryover
+FE-2026-0004,A-000401,FV-101,2026-03-02,Sticking,Valve position oscillation,Medium,1.5,6000000,Stem packing friction
+FE-2026-0005,A-000701,E-201,2026-03-19,Tube leakage,Hydrocarbon detected in cooling water,High,12.0,78000000,Tube corrosion under deposit
+FE-2026-0006,A-001001,K-401,2026-04-04,High vibration,Compressor vibration trip,High,9.0,95000000,Rotor imbalance after fouling
+FE-2026-0007,A-001101,E-401,2026-04-18,Fouling,Interstage cooler DP high,Medium,0.0,18000000,Polymer deposition
+FE-2026-0008,A-000601,P-201A,2026-05-03,Low flow,Reflux flow instability,Medium,3.0,24000000,Suction strainer plugging
+FE-2026-0009,A-000901,C-301,2026-05-28,Tray flooding,Column differential pressure high,High,5.5,65000000,Excessive feed rate and fouling
+FE-2026-0010,A-000102,P-101B,2026-06-11,Failure to start,Standby pump start failure during switchover,High,1.0,15000000,Motor starter contact wear
+FE-2026-0011,A-001301,P-501A,2026-06-16,High vibration,Cooling water pump vibration alarm,Medium,1.5,7000000,Coupling misalignment
+FE-2026-0012,A-001401,E-501,2026-06-18,Fouling,Cooling water exchanger DP increase,Medium,0.0,9000000,Biofouling
+FE-2026-0013,A-001501,CT-501,2026-06-20,Low cooling duty,Cooling tower basin temperature high,High,4.0,32000000,Fan blade pitch drift
+FE-2026-0014,A-001701,P-601A,2026-06-22,Bearing overheating,BFW pump bearing temperature high,High,3.5,41000000,Oil contamination
+FE-2026-0015,A-001801,B-601,2026-06-25,Combustion instability,Boiler oxygen oscillation,High,2.0,28000000,Burner fouling
+FE-2026-0016,A-002001,LT-601,2026-06-28,Signal drift,Boiler drum level reading mismatch,Medium,0.5,5000000,Impulse line plugging
+FE-2026-0017,A-002101,P-701A,2026-07-02,Seal leakage,Amine pump seal leak detected,Medium,2.5,14000000,Seal face wear
+FE-2026-0018,A-002201,T-701,2026-07-04,Foaming,Amine absorber DP fluctuation,High,5.0,52000000,Hydrocarbon contamination
+FE-2026-0019,A-002301,E-701,2026-07-07,Air side fouling,Lean amine cooler outlet temperature high,Medium,0.0,11000000,Fin fouling
+FE-2026-0020,A-002501,P-801A,2026-07-10,Cavitation,Sour water pump noise and flow drop,Medium,1.0,8000000,Low suction level
+FE-2026-0021,A-002601,T-801,2026-07-13,Flooding,Stripper DP high alarm,High,6.0,61000000,Excess sour water feed
+FE-2026-0022,A-002701,E-801,2026-07-15,Tube leakage,Reboiler condensate conductivity high,High,8.0,70000000,Tube corrosion
+FE-2026-0023,A-002901,P-901A,2026-07-19,High vibration,Hydrogen recycle compressor vibration trip,High,10.0,125000000,Deposits on impeller
+FE-2026-0024,A-003001,E-901,2026-07-21,Fouling,Hydrogen feed exchanger DP high,Medium,0.0,19000000,Reactor effluent polymer
+FE-2026-0025,A-003101,R-901,2026-07-24,Hot spot,Reactor bed temperature excursion,High,7.0,98000000,Catalyst maldistribution
+FE-2026-0026,A-003201,V-901,2026-07-26,Level control instability,Separator level oscillation,Medium,1.0,12000000,Control valve stiction
+FE-2026-0027,A-003301,P-1001A,2026-07-29,Low discharge pressure,Slop oil pump discharge pressure low,Low,0.5,3000000,Worn impeller
+FE-2026-0028,A-003401,TK-1001,2026-08-01,High level alarm,Slop oil tank high level,Medium,0.0,6000000,Transfer schedule delay
+FE-2026-0029,A-003501,LT-1001,2026-08-03,Signal loss,Slop oil tank level signal lost,Low,0.2,1000000,Cable termination loosened
+FE-2026-0030,A-003601,FV-1001,2026-08-05,Sticking,Slop oil flow valve slow response,Medium,1.2,5500000,Actuator air supply contamination

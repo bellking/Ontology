@@ -1,0 +1,12 @@
+source_type: board
+source_id: BOARD-2026-0188
+title: K-401 vibration trip 공유
+author: reliability_engineer
+created_at: 2026-04-05
+attachment_names: K401_trip_trend.png,K401_RCA_draft.docx
+
+본문:
+FCC Wet Gas Compressor K-401에서 high vibration으로 trip이 발생했습니다.
+RCA 초안에서는 rotor fouling과 imbalance가 가능한 root cause로 작성되어 있습니다.
+조치팀은 compressor cleaning 및 field balance를 corrective action으로 수행했습니다.
+향후 CBM 기준으로 vibration trend와 surge margin을 함께 모니터링해야 합니다.

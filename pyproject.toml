@@ -1,0 +1,38 @@
+[project]
+# Python package 기본 메타데이터입니다.
+name = "ontology-agent"
+version = "0.1.0"
+description = "Refinery and petrochemical reliability ontology graph pipeline"
+readme = "README.md"
+# 현재 .python-version과 uv lock이 Python 3.14 환경을 기준으로 생성되어 있습니다.
+requires-python = ">=3.14"
+dependencies = [
+    # API, graph, ontology, data processing, agent, UI 확장을 위한 런타임 의존성입니다.
+    "chromadb>=1.5.9",
+    "fastapi>=0.136.3",
+    "langchain>=1.3.4",
+    "langgraph>=1.2.4",
+    "neo4j>=6.2.0",
+    "networkx>=3.6.1",
+    "numpy>=2.4.6",
+    "openai>=2.41.0",
+    "pandas>=3.0.3",
+    "pydantic>=2.13.4",
+    "rdflib>=7.6.0",
+    "streamlit>=1.58.0",
+]
+
+[project.scripts]
+# `uv run ontology-agent` 명령이 main.py의 main()을 실행하도록 연결합니다.
+ontology-agent = "main:main"
+techdoc-wiki = "techdoc_wiki_cli:main"
+
+[dependency-groups]
+# 개발/검증에만 필요한 의존성입니다.
+dev = [
+    "pytest>=9.0.2",
+]
+
+[tool.pytest.ini_options]
+# 사용자가 열어둔 test.py 파일도 pytest가 수집하도록 패턴을 명시합니다.
+python_files = ["test.py", "test_*.py", "*_test.py"]

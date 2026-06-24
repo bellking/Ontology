@@ -1,0 +1,51 @@
+{
+  "_comment": "LLM이 Cypher를 직접 생성하는 모드의 간단한 안전 설정입니다. 운영 환경에서는 schema 변경에 맞춰 allowed_* 목록을 관리하세요.",
+  "max_rows": 50,
+  "require_limit": true,
+  "allowed_start_keywords": ["MATCH", "OPTIONAL MATCH", "WITH"],
+  "forbidden_keywords": [
+    "CREATE",
+    "MERGE",
+    "DELETE",
+    "DETACH",
+    "SET",
+    "REMOVE",
+    "DROP",
+    "LOAD CSV",
+    "CALL",
+    "APOC",
+    "DBMS",
+    "CREATE INDEX",
+    "CREATE CONSTRAINT"
+  ],
+  "allowed_labels": [
+    "OntologyEntity",
+    "Asset",
+    "Tag",
+    "System",
+    "EquipmentClass",
+    "FailureMode",
+    "FailureMechanism",
+    "MaintenanceActivity",
+    "WorkOrder",
+    "MeasurementPoint",
+    "Document",
+    "ExtractedFact",
+    "ReliabilityEvent"
+  ],
+  "allowed_relationship_types": [
+    "HAS_TAG",
+    "HAS_ASSET",
+    "PART_OF",
+    "CONNECTED_TO",
+    "HAS_EQUIPMENT_CLASS",
+    "HAS_FAILURE_MODE",
+    "CAUSED_BY_MECHANISM",
+    "MITIGATED_BY",
+    "MEASURED_BY",
+    "MENTIONED_IN",
+    "EXTRACTED_FROM",
+    "HAS_ACTION"
+  ],
+  "schema_description": "Neo4j graph schema: Asset, Tag, System, EquipmentClass, FailureMode, MaintenanceActivity, WorkOrder, MeasurementPoint, Document, ReliabilityEvent. Main relations: Asset-HAS_TAG->Tag, Tag-MEASURED_BY->MeasurementPoint, Asset-HAS_FAILURE_MODE->FailureMode, ReliabilityEvent-HAS_ASSET->Asset, ReliabilityEvent-HAS_TAG->Tag, ReliabilityEvent-HAS_FAILURE_MODE->FailureMode, ReliabilityEvent-MITIGATED_BY->MaintenanceActivity, WorkOrder-HAS_ACTION->MaintenanceActivity, WorkOrder-HAS_ASSET->Asset, Asset-HAS_EQUIPMENT_CLASS->EquipmentClass."
+}

@@ -1,0 +1,10 @@
+source_type: nas
+source_id: NAS-PPT-REL-2026Q2
+title: Q2 Reliability Review Slides
+format: PPT
+path: /NAS/Reliability/2026/Q2_Reliability_Review.pptx
+
+Slide Text:
+Top bad actors: P-101A seal leakage, K-401 high vibration, E-201 tube leakage.
+Common terminology issue: leak, leakage, 외부누설, 누유 are used inconsistently.
+Action item: build standard term wiki and map WO/RCA/inspection docs to canonical reliability terms.

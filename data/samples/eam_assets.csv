@@ -1,0 +1,50 @@
+# EAM/CMMS asset master 샘플입니다.
+# asset_id: SAP PM, Maximo 등 EAM 시스템의 maintainable asset id입니다.
+# asset_name: 현업 사용자가 읽을 수 있는 asset name입니다.
+# tag: P&ID 및 RTDB record와 연결되는 engineering tag입니다.
+# equipment_class: 정비/신뢰성 grouping에 사용하는 local equipment class입니다.
+# iso14224_taxonomy: reliability analytics에 사용할 ISO 14224 스타일 taxonomy path입니다.
+# criticality: 상대적 asset criticality 점수입니다. 값이 높을수록 consequence 또는 priority가 큽니다.
+# maintenance_strategy: condition based, time based, risk based 등 현재 정비 전략입니다.
+# last_work_order: EAM event linkage를 보여주기 위한 representative work order id입니다.
+# last_work_order_type: corrective, preventive, inspection 등 work order category입니다.
+asset_id,asset_name,tag,equipment_class,iso14224_taxonomy,criticality,maintenance_strategy,last_work_order,last_work_order_type
+A-000101,Charge Pump A,P-101A,Centrifugal Pump,Rotating Equipment/Pump,5,Condition Based,WO-90001,Corrective
+A-000102,Charge Pump B,P-101B,Centrifugal Pump,Rotating Equipment/Pump,4,Condition Based,WO-90012,Preventive
+A-000201,Feed Preheat Exchanger,E-101,Shell and Tube Exchanger,Heat Transfer/Exchanger,4,Time Based,WO-90022,Preventive
+A-000301,Desalter Inlet Vessel,V-101,Pressure Vessel,Static Equipment/Vessel,3,Risk Based,WO-90035,Inspection
+A-000401,Charge Flow Control Valve,FV-101,Control Valve,Valve/Control Valve,4,Risk Based,WO-90041,Corrective
+A-000501,Charge Discharge Temperature Transmitter,TT-101,Temperature Transmitter,Instrumentation/Temperature,2,Run To Failure,WO-90052,Calibration
+A-000601,Reflux Pump A,P-201A,Centrifugal Pump,Rotating Equipment/Pump,4,Condition Based,WO-90101,Corrective
+A-000701,Overhead Condenser,E-201,Air Cooler,Heat Transfer/Air Cooler,5,Risk Based,WO-90124,Inspection
+A-000801,Reflux Drum,V-201,Pressure Vessel,Static Equipment/Vessel,3,Risk Based,WO-90132,Inspection
+A-000901,Main Fractionator,C-301,Distillation Column,Static Equipment/Column,5,Risk Based,WO-90145,Inspection
+A-001001,Wet Gas Compressor,K-401,Centrifugal Compressor,Rotating Equipment/Compressor,5,Condition Based,WO-90201,Corrective
+A-001101,Compressor Interstage Cooler,E-401,Shell and Tube Exchanger,Heat Transfer/Exchanger,4,Time Based,WO-90214,Preventive
+A-001201,Interstage Knockout Drum,V-401,Pressure Vessel,Static Equipment/Vessel,4,Risk Based,WO-90230,Inspection
+A-001301,Cooling Water Pump A,P-501A,Centrifugal Pump,Rotating Equipment/Pump,4,Condition Based,WO-90301,Preventive
+A-001302,Cooling Water Pump B,P-501B,Centrifugal Pump,Rotating Equipment/Pump,3,Condition Based,WO-90302,Preventive
+A-001401,Cooling Water Exchanger,E-501,Shell and Tube Exchanger,Heat Transfer/Exchanger,4,Time Based,WO-90314,Preventive
+A-001501,Cooling Tower Cell,CT-501,Cooling Tower,Utility/Cooling Tower,5,Risk Based,WO-90325,Inspection
+A-001601,Cooling Water Isolation Valve,XV-501,On Off Valve,Valve/Isolation Valve,3,Time Based,WO-90333,Corrective
+A-001701,Boiler Feedwater Pump A,P-601A,Centrifugal Pump,Rotating Equipment/Pump,5,Condition Based,WO-90401,Corrective
+A-001702,Boiler Feedwater Pump B,P-601B,Centrifugal Pump,Rotating Equipment/Pump,4,Condition Based,WO-90402,Preventive
+A-001801,Package Boiler,B-601,Boiler,Utility/Boiler,5,Risk Based,WO-90420,Inspection
+A-001901,Steam Header,SH-601,Piping System,Utility/Steam Distribution,5,Risk Based,WO-90431,Inspection
+A-002001,Boiler Drum Level Transmitter,LT-601,Level Transmitter,Instrumentation/Level,4,Calibration,WO-90442,Calibration
+A-002101,Amine Circulation Pump,P-701A,Centrifugal Pump,Rotating Equipment/Pump,4,Condition Based,WO-90501,Corrective
+A-002201,Amine Absorber,T-701,Absorber Column,Static Equipment/Column,5,Risk Based,WO-90518,Inspection
+A-002301,Lean Amine Cooler,E-701,Air Cooler,Heat Transfer/Air Cooler,4,Time Based,WO-90524,Preventive
+A-002401,Rich Amine Flash Drum,V-701,Pressure Vessel,Static Equipment/Vessel,3,Risk Based,WO-90532,Inspection
+A-002501,Sour Water Pump,P-801A,Centrifugal Pump,Rotating Equipment/Pump,3,Condition Based,WO-90601,Corrective
+A-002601,Sour Water Stripper,T-801,Distillation Column,Static Equipment/Column,5,Risk Based,WO-90618,Inspection
+A-002701,Stripper Reboiler,E-801,Kettle Reboiler,Heat Transfer/Reboiler,4,Time Based,WO-90624,Preventive
+A-002801,Stripper Overhead Drum,V-801,Pressure Vessel,Static Equipment/Vessel,3,Risk Based,WO-90632,Inspection
+A-002901,Hydrogen Recycle Compressor,P-901A,Centrifugal Compressor,Rotating Equipment/Compressor,5,Condition Based,WO-90701,Corrective
+A-003001,Hydrogen Feed Exchanger,E-901,Shell and Tube Exchanger,Heat Transfer/Exchanger,4,Time Based,WO-90714,Preventive
+A-003101,Hydrotreating Reactor,R-901,Reactor,Static Equipment/Reactor,5,Risk Based,WO-90721,Inspection
+A-003201,High Pressure Separator,V-901,Pressure Vessel,Static Equipment/Vessel,5,Risk Based,WO-90732,Inspection
+A-003301,Slop Oil Transfer Pump,P-1001A,Centrifugal Pump,Rotating Equipment/Pump,3,Condition Based,WO-90801,Corrective
+A-003401,Slop Oil Tank,TK-1001,Storage Tank,Static Equipment/Tank,3,Risk Based,WO-90822,Inspection
+A-003501,Slop Oil Tank Level Transmitter,LT-1001,Level Transmitter,Instrumentation/Level,2,Calibration,WO-90842,Calibration
+A-003601,Slop Oil Transfer Flow Valve,FV-1001,Control Valve,Valve/Control Valve,3,Risk Based,WO-90851,Corrective
